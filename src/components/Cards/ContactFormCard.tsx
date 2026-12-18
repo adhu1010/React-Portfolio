@@ -59,13 +59,17 @@ export const ContactFormCard = () => {
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const hasInteractedRef = useRef(false);
 
   useEffect(() => {
+    // Only focus when user actively navigates between steps — never on initial page load
+    // (otherwise the browser auto-scrolls the page down to the Contact section).
+    if (!hasInteractedRef.current) return;
     const timer = setTimeout(() => {
       if (step < 3) {
-        inputRef.current?.focus();
+        inputRef.current?.focus({ preventScroll: true });
       } else {
-        textareaRef.current?.focus();
+        textareaRef.current?.focus({ preventScroll: true });
       }
     }, 180);
     return () => clearTimeout(timer);
@@ -105,6 +109,7 @@ export const ContactFormCard = () => {
     }
     setStepError("");
     if (step < STEPS.length - 1) {
+      hasInteractedRef.current = true;
       setDirection(1);
       setStep((prev) => prev + 1);
     }
@@ -113,12 +118,14 @@ export const ContactFormCard = () => {
   const handleBack = () => {
     setStepError("");
     if (step > 0) {
+      hasInteractedRef.current = true;
       setDirection(-1);
       setStep((prev) => prev - 1);
     }
   };
 
   const jumpToStep = (target: number) => {
+    hasInteractedRef.current = true;
     if (target <= step) {
       setStepError("");
       setDirection(target < step ? -1 : 1);

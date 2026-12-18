@@ -44,7 +44,7 @@ export const Hero = () => {
             <div className="relative inline-block">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-6 -inset-y-3 rounded-full bg-gradient-to-r from-cyan-400/20 via-sky-500/15 to-indigo-500/20 blur-2xl opacity-80"
+                className="pointer-events-none absolute -inset-x-6 -inset-y-3 rounded-full name-aura blur-3xl"
               />
               <motion.h1
                 className={`${syne.className} relative font-extrabold tracking-[-0.03em] text-5xl sm:text-6xl lg:text-7xl leading-[1.06] py-1 name-glow`}

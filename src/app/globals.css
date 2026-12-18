@@ -280,66 +280,94 @@ body {
     color: transparent;
   }
 
-  /* Glowing animated gradient for brand name */
+  /* Dynamic live flowing glowing gradient for brand name */
   .name-glow {
-    background: linear-gradient(
-      100deg,
-      #f0f9ff 0%,
-      #38bdf8 24%,
-      #60a5fa 48%,
-      #818cf8 72%,
-      #38bdf8 88%,
-      #f0f9ff 100%
+    background-image: linear-gradient(
+      90deg,
+      #22d3ee 0%,
+      #38bdf8 18%,
+      #818cf8 36%,
+      #c084fc 50%,
+      #818cf8 64%,
+      #2dd4bf 82%,
+      #22d3ee 100%
     );
-    background-size: 220% auto;
+    background-size: 300% 100%;
     -webkit-background-clip: text;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
     color: transparent;
-    filter:
-      drop-shadow(0 0 14px hsl(199 89% 60% / 0.42))
-      drop-shadow(0 0 28px hsl(243 75% 74% / 0.28));
+    will-change: background-position, filter;
     animation:
-      name-gradient-shift 6s ease-in-out infinite,
-      name-glow-pulse 4s ease-in-out infinite;
+      name-gradient-flow 4s linear infinite,
+      name-glow-breathe 3.2s ease-in-out infinite;
   }
 
   .name-glow-sm {
-    background: linear-gradient(
-      100deg,
-      #f0f9ff 0%,
-      #38bdf8 30%,
-      #818cf8 70%,
-      #38bdf8 100%
+    background-image: linear-gradient(
+      90deg,
+      #22d3ee 0%,
+      #38bdf8 25%,
+      #818cf8 50%,
+      #c084fc 75%,
+      #22d3ee 100%
     );
-    background-size: 200% auto;
+    background-size: 300% 100%;
     -webkit-background-clip: text;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
     color: transparent;
-    filter: drop-shadow(0 0 8px hsl(199 89% 60% / 0.35));
-    animation: name-gradient-shift 7s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px hsl(192 91% 58% / 0.45));
+    animation: name-gradient-flow 4.5s linear infinite;
   }
 
-  @keyframes name-gradient-shift {
-    0%,
-    100% {
+  .name-aura {
+    background: linear-gradient(
+      90deg,
+      rgba(34, 211, 238, 0.32),
+      rgba(96, 165, 250, 0.28),
+      rgba(129, 140, 248, 0.32),
+      rgba(192, 132, 252, 0.28),
+      rgba(34, 211, 238, 0.32)
+    );
+    background-size: 300% 100%;
+    animation:
+      name-gradient-flow 4s linear infinite,
+      name-aura-pulse 3.2s ease-in-out infinite;
+  }
+
+  @keyframes name-gradient-flow {
+    0% {
       background-position: 0% 50%;
     }
-    50% {
-      background-position: 100% 50%;
+    100% {
+      background-position: 300% 50%;
     }
   }
 
-  @keyframes name-glow-pulse {
+  @keyframes name-glow-breathe {
     0%,
     100% {
       filter:
-        drop-shadow(0 0 12px hsl(199 89% 60% / 0.38))
-        drop-shadow(0 0 24px hsl(243 75% 74% / 0.22));
+        drop-shadow(0 0 14px hsl(192 91% 58% / 0.5))
+        drop-shadow(0 0 30px hsl(243 75% 74% / 0.32));
     }
     50% {
       filter:
-        drop-shadow(0 0 20px hsl(199 89% 60% / 0.62))
-        drop-shadow(0 0 38px hsl(243 75% 74% / 0.38));
+        drop-shadow(0 0 24px hsl(192 91% 58% / 0.8))
+        drop-shadow(0 0 48px hsl(270 80% 72% / 0.52));
+    }
+  }
+
+  @keyframes name-aura-pulse {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+    50% {
+      opacity: 0.85;
+      transform: scale(1.04);
     }
   }
 
