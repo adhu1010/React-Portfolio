@@ -81,7 +81,7 @@ export const Navbar = () => {
               />
             </div>
             <span
-              className={`${syne.className} font-bold tracking-[-0.02em] text-foreground group-hover:text-primary transition-colors text-base sm:text-lg leading-none`}
+              className={`${syne.className} font-bold tracking-[-0.02em] name-glow-sm text-base sm:text-lg leading-none transition-opacity group-hover:opacity-90`}
             >
               {selfData.name}
             </span>

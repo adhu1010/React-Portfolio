@@ -59,7 +59,7 @@ export const Footer = () => {
             </motion.span>
             <div>
               <h3
-                className={`${syne.className} font-bold tracking-[-0.02em] text-lg text-foreground leading-none`}
+                className={`${syne.className} font-bold tracking-[-0.02em] text-lg name-glow-sm leading-none`}
               >
                 {selfData.name}
               </h3>

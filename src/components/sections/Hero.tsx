@@ -41,14 +41,20 @@ export const Hero = () => {
 
           {/* Name & Positioning */}
           <div className="space-y-4">
-            <motion.h1
-              className={`${syne.className} font-extrabold tracking-[-0.03em] text-5xl sm:text-6xl lg:text-7xl leading-[1.04] bg-gradient-to-r from-white via-sky-100 to-cyan-300 bg-clip-text text-transparent`}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-            >
-              {selfData.name}
-            </motion.h1>
+            <div className="relative inline-block">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-6 -inset-y-3 rounded-full bg-gradient-to-r from-cyan-400/20 via-sky-500/15 to-indigo-500/20 blur-2xl opacity-80"
+              />
+              <motion.h1
+                className={`${syne.className} relative font-extrabold tracking-[-0.03em] text-5xl sm:text-6xl lg:text-7xl leading-[1.06] py-1 name-glow`}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.2 }}
+              >
+                {selfData.name}
+              </motion.h1>
+            </div>
 
             <motion.p
               className={`${nasalization.className} text-xl sm:text-2xl md:text-3xl tracking-wide heading-gradient`}
