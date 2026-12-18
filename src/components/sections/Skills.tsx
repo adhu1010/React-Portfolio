@@ -69,7 +69,7 @@ const Marquee: FC<MarqueeProps> = ({ title, skills, direction }) => {
             <SkillCard
               key={`${skill.title}-${index}`}
               title={skill.title}
-              color={skill.color || "#38bdf8"}
+              color={skill.color || "#d4d4d4"}
               Icon={skill.logoComponent}
               className="flex-shrink-0"
             />

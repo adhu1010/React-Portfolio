@@ -4,8 +4,8 @@
   "description": "Portfolio of Adhwaith K P — Software & AI Engineer specializing in Backend Systems, Applied AI, AWS/PySpark, Agentic RAG, and React/Next.js.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090c14",
-  "theme_color": "#38bdf8",
+  "background_color": "#0a0a0a",
+  "theme_color": "#d4d4d4",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

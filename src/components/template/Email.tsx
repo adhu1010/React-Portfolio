@@ -123,7 +123,7 @@ export function EmailTemplate({
 }
 
 const main: React.CSSProperties = {
-  backgroundColor: "#090c14",
+  backgroundColor: "#0a0a0a",
   padding: "36px 16px",
   fontFamily: "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif",
   color: "#e2e8f0",
@@ -148,13 +148,13 @@ const brandText: React.CSSProperties = {
 
 const brandSub: React.CSSProperties = {
   fontSize: "12px",
-  color: "#38bdf8",
+  color: "#d4d4d4",
   margin: "2px 0 0 0",
 };
 
 const card: React.CSSProperties = {
-  backgroundColor: "#111626",
-  border: "1px solid #1e293b",
+  backgroundColor: "#141414",
+  border: "1px solid #262626",
   borderRadius: "14px",
   padding: "28px",
 };
@@ -177,7 +177,7 @@ const label: React.CSSProperties = {
   fontWeight: "bold",
   textTransform: "uppercase",
   letterSpacing: "0.08em",
-  color: "#38bdf8",
+  color: "#d4d4d4",
   margin: "16px 0 4px 0",
 };
 
@@ -188,8 +188,8 @@ const value: React.CSSProperties = {
 };
 
 const codeBlock: React.CSSProperties = {
-  backgroundColor: "#090c14",
-  border: "1px solid #1e293b",
+  backgroundColor: "#0a0a0a",
+  border: "1px solid #262626",
   padding: "14px",
   borderRadius: "8px",
   fontFamily: "monospace",
@@ -212,8 +212,8 @@ const socialTable: React.CSSProperties = {
 };
 
 const socialIconCol: React.CSSProperties = {
-  backgroundColor: "#111626",
-  border: "1px solid #1e293b",
+  backgroundColor: "#141414",
+  border: "1px solid #262626",
   padding: "8px",
   borderRadius: "8px",
 };

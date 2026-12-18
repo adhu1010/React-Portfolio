@@ -5,12 +5,11 @@ import { motion } from "motion/react";
 export const SkillCard = ({
   title,
   Icon,
-  color,
   className = "",
 }: {
   title: string;
   Icon: React.FC<React.SVGProps<SVGSVGElement>>;
-  color: string;
+  color?: string;
   className?: string;
 }) => {
   return (
@@ -20,10 +19,7 @@ export const SkillCard = ({
       transition={{ duration: 0.2 }}
     >
       <div className="h-6 w-6 flex items-center justify-center flex-shrink-0">
-        <Icon
-          className="w-5 h-5 transition-transform duration-200 group-hover:scale-110"
-          style={{ color }}
-        />
+        <Icon className="w-5 h-5 text-neutral-400 group-hover:text-white transition-all duration-200 group-hover:scale-110" />
       </div>
       <span className="text-sm font-medium text-foreground/85 group-hover:text-foreground transition-colors whitespace-nowrap">
         {title}

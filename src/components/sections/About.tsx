@@ -31,7 +31,7 @@ export const About = () => {
         >
           <div className="relative group w-full max-w-sm">
             <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-primary/35 via-secondary/25 to-accent/25 blur-lg opacity-55 group-hover:opacity-90 transition-opacity duration-500" />
-            <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden glass-card border border-primary/25 bg-[#070a12]">
+            <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden glass-card border border-primary/25 bg-[#0a0a0a]">
               <Image
                 src="/images/me.png"
                 alt={selfData.name}
@@ -40,8 +40,8 @@ export const About = () => {
                 sizes="(max-width: 768px) 100vw, 384px"
                 className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
-              {/* Soft edge fade melting portrait seamlessly into the obsidian canvas */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a12]/80 via-transparent to-transparent" />
+              {/* Soft edge fade melting portrait seamlessly into the black canvas */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/80 via-transparent to-transparent" />
               <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5 rounded-2xl" />
 
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
