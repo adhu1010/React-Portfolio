@@ -1,6 +1,7 @@
-import Link from "next/link";
+"use client";
+
 import { FC, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 
 import { Card } from "../ui/card";
 import { Badge } from "../ui/badge";
@@ -11,6 +12,8 @@ import { FiExternalLink } from "react-icons/fi";
 interface ProjectCardProps {
   index: number;
   title: string;
+  category?: string;
+  featured?: boolean;
   desc: string;
   github: string;
   demo?: string;
@@ -20,6 +23,8 @@ interface ProjectCardProps {
 export const ProjectCard: FC<ProjectCardProps> = ({
   index,
   title,
+  category,
+  featured,
   desc,
   github,
   demo,
@@ -27,176 +32,94 @@ export const ProjectCard: FC<ProjectCardProps> = ({
 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, {
-    once: false,
-    margin: "-50px",
-    amount: 0.2,
+    once: true,
+    margin: "-40px",
   });
 
   return (
     <motion.div
       ref={ref}
-      key={title}
-      initial={{ opacity: 0, y: 40, scale: 0.95 }}
-      animate={
-        isInView
-          ? { opacity: 1, y: 0, scale: 1 }
-          : { opacity: 0, y: 40, scale: 0.95 }
-      }
+      layout
+      initial={{ opacity: 0, y: 28 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
       transition={{
-        duration: 0.6,
-        delay: index * 0.1,
-        ease: [0.25, 0.46, 0.45, 0.94],
-      }}
-      whileHover={{
-        y: -10,
-        scale: 1.02,
-        transition: {
-          duration: 0.3,
-          type: "spring" as const,
-          stiffness: 400,
-          damping: 25,
-        },
+        duration: 0.5,
+        delay: index * 0.08,
+        ease: [0.22, 1, 0.36, 1],
       }}
       className="group h-full"
     >
-      <Card
-        className="relative overflow-hidden backdrop-blur-xl border transition-all duration-500 h-full flex flex-col shadow-xl hover:shadow-2xl group-hover:shadow-luxury-hover-glow/30 rounded-2xl"
-        style={{
-          background: "hsl(var(--glass-bg))",
-          borderColor: "hsl(var(--glass-border))",
-          borderRadius: "1rem",
-        }}
-      >
-        {/* Glass shimmer effect */}
-        <motion.div
-          className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity duration-700"
-          style={{ background: "var(--shimmer)" }}
-          initial={{ x: "-100%" }}
-          whileHover={{ x: "200%" }}
-          transition={{ duration: 1, ease: "easeInOut" }}
-        />
+      <Card className="relative overflow-hidden glass-card rounded-2xl h-full flex flex-col p-6 gap-0 transition-all duration-300 group-hover:-translate-y-1.5">
+        {/* Top gradient hairline */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/70 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
 
-        {/* Glowing border effect */}
-        <motion.div
-          className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          style={{
-            background:
-              "linear-gradient(45deg, hsl(var(--primary) / 0.2), hsl(var(--secondary) / 0.2), hsl(var(--accent) / 0.2))",
-            filter: "blur(1px)",
-          }}
-        />
+        {/* Subtle hover glow */}
+        <div className="pointer-events-none absolute -top-20 -right-20 w-44 h-44 rounded-full bg-primary/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-        <div className="relative z-10 p-4 flex flex-col flex-grow">
-          {/* Card Header Accent */}
-          <motion.h3
-            className="text-xl font-bold mb-3 mt-2 font-nasalization"
-            style={{ color: "hsl(var(--primary))" }}
-            initial={{ opacity: 0, y: 10 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-            transition={{ duration: 0.5, delay: index * 0.1 + 0.2 }}
-          >
+        <div className="relative z-10 flex flex-col h-full">
+          {/* Category + Featured metadata */}
+          {(category || featured) && (
+            <div className="flex items-center justify-between gap-2 mb-3">
+              {category && (
+                <span className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                  {category}
+                </span>
+              )}
+              {featured && (
+                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent/15 text-accent border border-accent/30">
+                  Featured
+                </span>
+              )}
+            </div>
+          )}
+
+          <h3 className="text-xl font-bold mb-3 font-nasalization text-foreground group-hover:text-primary transition-colors">
             {title}
-          </motion.h3>
+          </h3>
 
-          <motion.p
-            className="text-sm mb-6 flex-grow font-inter leading-relaxed"
-            style={{ color: "hsl(var(--foreground) / 0.8)" }}
-            initial={{ opacity: 0, y: 10 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-            transition={{ duration: 0.5, delay: index * 0.1 + 0.3 }}
-          >
+          <p className="text-sm leading-relaxed text-muted-foreground mb-5 flex-grow">
             {desc}
-          </motion.p>
+          </p>
 
           {/* Tech Stack */}
-          <motion.div
-            className="flex flex-wrap gap-2 mb-6"
-            initial={{ opacity: 0, y: 10 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-            transition={{ duration: 0.5, delay: index * 0.1 + 0.4 }}
-          >
-            {tech.map((techItem, techIndex) => (
-              <motion.div
+          <div className="flex flex-wrap gap-1.5 mb-6">
+            {tech.map((techItem) => (
+              <Badge
                 key={techItem}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={
-                  isInView
-                    ? { opacity: 1, scale: 1 }
-                    : { opacity: 0, scale: 0.8 }
-                }
-                transition={{
-                  duration: 0.3,
-                  delay: index * 0.1 + 0.5 + techIndex * 0.05,
-                  type: "spring" as const,
-                  stiffness: 300,
-                }}
-                whileHover={{ scale: 1.05 }}
+                variant="outline"
+                className="tech-badge border-primary/25 hover:bg-primary/20"
               >
-                <Badge
-                  variant="outline"
-                  className="text-xs transition-all duration-300 hover:shadow-md font-mono px-3 py-1"
-                  style={{
-                    borderColor: "hsl(var(--primary) / 0.3)",
-                    color: "hsl(var(--foreground) / 0.9)",
-                    backgroundColor: "hsl(var(--primary) / 0.1)",
-                    borderRadius: "0.5rem",
-                  }}
-                >
-                  {techItem}
-                </Badge>
-              </motion.div>
+                {techItem}
+              </Badge>
             ))}
-          </motion.div>
+          </div>
 
           {/* Action Buttons */}
-          <motion.div
-            className="flex space-x-3 mt-auto"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.5, delay: index * 0.1 + 0.6 }}
-          >
-            <motion.div
-              className="flex-1"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+          <div className="flex items-center gap-3 mt-auto">
+            <Button
+              variant="outline"
+              size="sm"
+              className="flex-1 btn-glass rounded-xl font-mono text-xs h-9"
+              asChild
             >
+              <a href={github} target="_blank" rel="noopener noreferrer">
+                <FaGithub className="w-4 h-4 mr-1.5" />
+                Source Code
+              </a>
+            </Button>
+            {demo && (
               <Button
-                variant="outline"
                 size="sm"
-                className="w-full transition-all duration-300 hover:shadow-lg font-mono text-xs"
-                style={{
-                  backgroundColor: "hsl(var(--glass-bg-light))",
-                  borderColor: "hsl(var(--glass-border))",
-                  color: "hsl(var(--foreground))",
-                  backdropFilter: "blur(8px)",
-                }}
+                className="flex-1 btn-primary rounded-xl font-mono text-xs font-semibold h-9"
                 asChild
               >
-                <a href={github} target="_blank" rel="noopener noreferrer">
-                  <FaGithub className="w-4 h-4 mr-2" />
-                  Code
+                <a href={demo} target="_blank" rel="noopener noreferrer">
+                  <FiExternalLink className="w-4 h-4 mr-1.5" />
+                  Live Demo
                 </a>
               </Button>
-            </motion.div>
-            {demo && (
-              <motion.div
-                className="flex-1"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <Button
-                  size="sm"
-                  className="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 transition-all duration-300 hover:shadow-lg font-mono text-xs"
-                  asChild
-                >
-                  <a href={demo} target="_blank" rel="noopener noreferrer">
-                    <FiExternalLink className="w-4 h-4 mr-2" />
-                    Demo
-                  </a>
-                </Button>
-              </motion.div>
             )}
-          </motion.div>
+          </div>
         </div>
       </Card>
     </motion.div>

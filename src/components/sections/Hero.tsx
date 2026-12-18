@@ -1,102 +1,140 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "motion/react";
+import { FaGithub, FaLinkedinIn, FaArrowRight } from "react-icons/fa6";
+import { HiDocumentText } from "react-icons/hi";
 
 import { Button } from "@/components/ui/button";
 import { selfData } from "@/constant";
 
-import { quentine, mono } from "@/app/fonts";
+import { quentine, mono, nasalization } from "@/app/fonts";
 
 export const Hero = () => {
-  const ref = useRef(null);
-
-
   return (
     <section
-      ref={ref}
-      className="min-h-screen flex items-center justify-start px-6 relative"
+      id="home"
+      className="min-h-screen flex items-center justify-start px-4 sm:px-6 lg:px-8 pt-28 pb-16 relative"
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none" />
-
-      <div className="max-w-full sm:max-w-7xl mx-auto w-full relative z-10">
+      <div className="max-w-6xl mx-auto w-full relative z-10">
         <motion.div
-          className="max-w-4xl space-y-8"
-          initial={{ opacity: 0, y: 40 }}
+          className="max-w-3xl space-y-7"
+          initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="space-y-6">
+          {/* Availability / Role Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-primary/30 bg-card/70 backdrop-blur-md"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+            </span>
+            <span className={`${mono.className} text-xs tracking-wide text-primary`}>
+              {selfData.availability}
+            </span>
+          </motion.div>
+
+          {/* Name & Positioning */}
+          <div className="space-y-4">
             <motion.h1
-              className={`${quentine.className} text-5xl md:text-7xl lg:text-8xl font-bold`}
-              style={{ color: "hsl(var(--primary))" }}
-              initial={{ opacity: 0, y: 30 }}
+              className={`${quentine.className} text-6xl sm:text-7xl lg:text-8xl leading-[1.05] text-foreground`}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.2,
-                ease: [0.25, 0.46, 0.45, 0.94],
-              }}
-              whileHover={{
-                scale: 1.02,
-                transition: { duration: 0.3 },
-              }}
+              transition={{ duration: 0.7, delay: 0.2 }}
             >
               {selfData.name}
             </motion.h1>
 
             <motion.p
-              className={`${mono.className} text-lg md:text-xl`}
-              style={{ color: "hsl(var(--secondary))" }}
-              initial={{ opacity: 0, y: 20 }}
+              className={`${nasalization.className} text-xl sm:text-2xl md:text-3xl tracking-wide heading-gradient`}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
+              transition={{ duration: 0.6, delay: 0.32 }}
             >
-              {selfData.roles[0]}
+              {selfData.jobTitle}
             </motion.p>
 
             <motion.p
-              className="text-base md:text-lg max-w-2xl leading-relaxed"
-              style={{ color: "hsl(var(--foreground) / 0.8)" }}
-              initial={{ opacity: 0, y: 20 }}
+              className="text-base sm:text-lg max-w-2xl leading-relaxed text-muted-foreground"
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.6 }}
+              transition={{ duration: 0.6, delay: 0.44 }}
             >
               {selfData.bio}
             </motion.p>
           </div>
 
+          {/* Core Focus Tags */}
           <motion.div
-            className="flex flex-col sm:flex-row gap-4"
-            initial={{ opacity: 0, y: 20 }}
+            className="flex flex-wrap gap-2"
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.8 }}
+            transition={{ duration: 0.5, delay: 0.54 }}
           >
-            <motion.div
-              whileHover={{
-                scale: 1.05,
-                transition: { duration: 0.2 },
-              }}
-              whileTap={{ scale: 0.95 }}
+            {["Agentic RAG", "BERT & LLMs", "PyTorch", "React & Next.js", "FastAPI"].map(
+              (tag) => (
+                <span key={tag} className="tech-badge">
+                  {tag}
+                </span>
+              )
+            )}
+          </motion.div>
+
+          {/* Actions */}
+          <motion.div
+            className="flex flex-wrap items-center gap-3.5 pt-2"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.64 }}
+          >
+            <Button
+              asChild
+              size="lg"
+              className="btn-primary rounded-xl px-6 font-semibold shadow-lg"
             >
-              <Button
-                asChild
-                size="lg"
-                className="relative group overflow-hidden btn-primary shadow-lg hover:shadow-xl transition-all duration-300"
+              <Link href="/#projects">
+                Explore Projects
+                <FaArrowRight className="w-3.5 h-3.5 ml-1" />
+              </Link>
+            </Button>
+
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="btn-glass rounded-xl px-6 font-medium"
+            >
+              <Link href="/resume">
+                <HiDocumentText className="w-4 h-4 mr-1 text-primary" />
+                View Resume
+              </Link>
+            </Button>
+
+            <div className="flex items-center gap-2 ml-1">
+              <a
+                href={`https://github.com/${selfData.socials_username.github}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="p-2.5 rounded-xl border border-border bg-card/60 text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200"
               >
-                <Link href="/resume">
-                  <motion.div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-30"
-                    style={{ background: "var(--glass-shimmer)" }}
-                    initial={{ x: "-100%" }}
-                    whileHover={{ x: "100%" }}
-                    transition={{ duration: 0.6, ease: "easeInOut" }}
-                  />
-                  <span className="relative z-10 font-medium">View Resume</span>
-                </Link>
-              </Button>
-            </motion.div>
+                <FaGithub className="w-4 h-4" />
+              </a>
+              <a
+                href={`https://www.linkedin.com/in/${selfData.socials_username.linkedin}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="p-2.5 rounded-xl border border-border bg-card/60 text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200"
+              >
+                <FaLinkedinIn className="w-4 h-4" />
+              </a>
+            </div>
           </motion.div>
         </motion.div>
       </div>

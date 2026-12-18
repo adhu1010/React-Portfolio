@@ -3,19 +3,19 @@ import { resumeKeywords } from "@/constant";
 import { generateResumeStructuredData } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  title: "Resume - Adhwaith K P",
+  title: "Resume - Adhwaith K P | AI Engineer",
   description:
-    "View and download Adhwaith K P's professional resume. Student developer with expertise in React, Next.js, and full-stack development.",
+    "View and download Adhwaith K P's professional resume. AI Engineer & Full-Stack Developer specializing in NLP, Agentic RAG, PyTorch, React, and Next.js.",
   keywords: resumeKeywords,
   openGraph: {
-    title: "Resume - Adhwaith K P",
+    title: "Resume - Adhwaith K P | AI Engineer",
     description:
-      "View and download Aarab Nishchal's professional resume featuring his experience and skills as a student developer.",
+      "View and download Adhwaith K P's professional resume featuring his AI/ML projects, internship experience, and full-stack skills.",
     url: "https://adhwaith.vercel.app/resume",
     siteName: "Adhwaith K P",
     images: [
       {
-        url: "/images/thumbnail.png",
+        url: "/images/me.png",
         width: 1200,
         height: 630,
         alt: "Adhwaith K P Resume",
@@ -24,10 +24,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Resume - Adhwaith K P",
+    title: "Resume - Adhwaith K P | AI Engineer",
     description:
-      "View Adhwaith's professional resume and experience as a student developer.",
-    images: ["/images/thumbnail.png"],
+      "View Adhwaith K P's resume — AI Engineer & Full-Stack Developer.",
+    images: ["/images/me.png"],
   },
 };
 

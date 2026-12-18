@@ -1,4 +1,3 @@
-// SkillsCard.tsx
 "use client";
 
 import { motion } from "motion/react";
@@ -7,7 +6,7 @@ export const SkillCard = ({
   title,
   Icon,
   color,
-  className,
+  className = "",
 }: {
   title: string;
   Icon: React.FC<React.SVGProps<SVGSVGElement>>;
@@ -16,28 +15,19 @@ export const SkillCard = ({
 }) => {
   return (
     <motion.div
-      className={`${className} flex flex-row items-center justify-center gap-4 grayscale-[90%] hover:grayscale-0 transition-all duration-300 px-3 py-1 w-fit h-fit group`}
-      whileHover={{ scale: 1.05, y: -5 }}
+      className={`${className} flex flex-row items-center gap-3 px-4 py-2.5 rounded-xl glass-card group cursor-default`}
+      whileHover={{ y: -3, scale: 1.03 }}
       transition={{ duration: 0.2 }}
     >
-      <motion.div
-        className="h-8 w-8 flex items-center justify-center flex-shrink-0"
-        whileHover={{ rotate: 15, scale: 1.2 }}
-        transition={{ duration: 0.2 }}
-      >
-        {/* Change made here: using inline style for color */}
+      <div className="h-6 w-6 flex items-center justify-center flex-shrink-0">
         <Icon
-          className={`w-6 h-6 text-gray-400 transition-colors duration-300`}
-          style={{ color: color }} // Apply the color directly as an inline style
+          className="w-5 h-5 transition-transform duration-200 group-hover:scale-110"
+          style={{ color }}
         />
-      </motion.div>
-      <motion.small
-        whileHover={{ scale: 1.05 }}
-        transition={{ type: "spring", stiffness: 400, damping: 10 }}
-        className="text-sm text-secondry font-semibold group-hover:text-primary-foreground/90"
-      >
+      </div>
+      <span className="text-sm font-medium text-foreground/85 group-hover:text-foreground transition-colors whitespace-nowrap">
         {title}
-      </motion.small>
+      </span>
     </motion.div>
   );
 };

@@ -62,8 +62,8 @@ export function EmailTemplate({
             <Row>
               <Column style={{ width: "40px" }}>
                 <Img
-                  src="https://raw.githubusercontent.com/aarabii/An/refs/heads/master/public/images/logo.png"
-                  alt="AN"
+                  src="https://adhwaith.vercel.app/images/logo.png"
+                  alt="AKP"
                   width="40"
                   height="40"
                 />

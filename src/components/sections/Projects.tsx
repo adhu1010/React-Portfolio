@@ -1,65 +1,96 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useState, useRef } from "react";
+import { motion, useInView } from "motion/react";
 
-import { nasalization } from "@/app/fonts";
+import { nasalization, mono } from "@/app/fonts";
 
 import { ProjectCard } from "../Cards";
 import { projectsData } from "@/constant/";
 
+const categories = ["All", "AI & NLP", "Full-Stack & React"] as const;
+type CategoryFilter = (typeof categories)[number];
+
 export const Projects = () => {
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All");
   const ref = useRef(null);
   const isInView = useInView(ref, {
-    once: false,
+    once: true,
     margin: "-80px",
-    amount: 0.1,
   });
+
+  const filteredProjects =
+    activeCategory === "All"
+      ? projectsData
+      : projectsData.filter((proj) => proj.category === activeCategory);
 
   return (
     <section
       ref={ref}
-      id="project"
-      className="py-24 max-w-6xl mx-auto relative overflow-hidden"
+      id="projects"
+      className="py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative"
     >
-
-
-      <div className="mx-auto px-4 lg:px-8 relative">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+      <motion.div
+        className="text-center mb-10 space-y-2"
+        initial={{ opacity: 0, y: 24 }}
+        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <p className={`${mono.className} text-xs uppercase tracking-[0.22em] text-primary`}>
+          Selected Work
+        </p>
+        <h2
+          className={`${nasalization.className} text-3xl sm:text-4xl md:text-5xl font-bold heading-gradient`}
         >
-          <motion.h2
-            className={`${nasalization.className} text-4xl md:text-5xl font-bold text-primary`}
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            My Projects
-          </motion.h2>
-        </motion.div>
+          Featured Projects
+        </h2>
+        <p className="text-sm text-muted-foreground max-w-xl mx-auto">
+          From Agentic RAG &amp; fine-tuned BERT models to full-stack React &amp; Next.js
+          web applications.
+        </p>
+      </motion.div>
 
-        <motion.div
-          className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          {projectsData.map((proj, index) => (
-            <ProjectCard
-              key={proj.name}
-              index={index}
-              title={proj.name}
-              desc={proj.description}
-              github={proj.github_link}
-              demo={proj.demo}
-              tech={proj.tech}
-            />
-          ))}
-        </motion.div>
+      {/* Filter Pills */}
+      <div className="flex flex-wrap justify-center gap-2 mb-10">
+        {categories.map((category) => {
+          const isActive = activeCategory === category;
+          return (
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)}
+              className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 border ${
+                isActive
+                  ? "bg-primary text-primary-foreground border-primary shadow-[0_0_20px_hsl(var(--primary)/0.3)]"
+                  : "bg-card/60 text-muted-foreground border-border hover:text-foreground hover:border-primary/40"
+              }`}
+            >
+              {category}
+            </button>
+          );
+        })}
       </div>
+
+      <motion.div
+        layout
+        className="grid gap-6 md:grid-cols-2"
+        initial={{ opacity: 0 }}
+        animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 0.5, delay: 0.15 }}
+      >
+        {filteredProjects.map((proj, index) => (
+          <ProjectCard
+            key={proj.name}
+            index={index}
+            title={proj.name}
+            category={proj.category}
+            featured={proj.featured}
+            desc={proj.description}
+            github={proj.github_link}
+            demo={proj.demo}
+            tech={proj.tech}
+          />
+        ))}
+      </motion.div>
     </section>
   );
 };

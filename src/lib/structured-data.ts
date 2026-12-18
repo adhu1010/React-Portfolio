@@ -18,7 +18,7 @@ export function generatePersonStructuredData() {
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
-      name: "Kerala Technological University",
+      name: "APJ Abdul Kalam Technological University (KTU)",
     },
     email: selfData.email,
     address: {
@@ -43,10 +43,10 @@ export function generateWebsiteStructuredData() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Adhwaith K P - Portfolio",
+    name: "Adhwaith K P - AI Engineer Portfolio",
     url: "https://adhwaith.vercel.app",
     description:
-      "Adhwaith's portfolio featuring projects in React, Next.js, and modern web development",
+      "Adhwaith K P's portfolio featuring Agentic RAG, BERT/NLP, PyTorch, React, and Next.js projects",
     author: {
       "@type": "Person",
       name: selfData.name,
@@ -91,7 +91,7 @@ export function generateResumeStructuredData() {
     "@type": "DigitalDocument",
     name: "Adhwaith K P Resume",
     description:
-      "Professional resume of Adhwaith K P - Student Developer specializing in Full-Stack Web Development",
+      "Professional resume of Adhwaith K P — AI Engineer & Full-Stack Developer specializing in NLP, Agentic RAG, PyTorch, React, and Next.js.",
     url: "https://adhwaith.vercel.app/resume",
     author: {
       "@type": "Person",
@@ -115,20 +115,23 @@ export function generateResumeStructuredData() {
     },
     dateModified: new Date().toISOString(),
     fileFormat: "application/pdf",
-    contentUrl: "https://adhwaith.vercel.app/docs/MyResume.pdf",
-    downloadUrl: "https://adhwaith.vercel.app/docs/MyResume.pdf",
+    contentUrl: "https://adhwaith.vercel.app/docs/Adhwaith_K_P_Resume.pdf",
+    downloadUrl: "https://adhwaith.vercel.app/docs/Adhwaith_K_P_Resume.pdf",
     keywords: [
-      "Software Developer",
+      "AI Engineer",
+      "Machine Learning Engineer",
+      "NLP Engineer",
+      "Agentic RAG",
+      "BERT",
+      "BioBERT",
+      "ClinicalBERT",
       "Full Stack Developer",
       "React Developer",
       "Next.js Developer",
-      "JavaScript Developer",
-      "TypeScript Developer",
-      "Student Developer",
-      "Computer Science",
-      "Kerala Technological University",
+      "Python Developer",
+      "KTU",
       "Thrissur",
-      "Kerala,",
+      "Kerala",
       "India",
     ],
   };

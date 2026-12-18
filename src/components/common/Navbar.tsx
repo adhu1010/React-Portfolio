@@ -13,6 +13,14 @@ import { Button } from "../ui/button";
 import { createBlurDataURL } from "@/lib/BlurDataURL";
 import { selfData } from "@/constant";
 
+const navLinks = [
+  { href: "/#about", label: "About" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#contact", label: "Contact" },
+];
+
 export const Navbar = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -25,20 +33,13 @@ export const Navbar = () => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      // Optimize state updates to avoid unnecessary re-renders
-      if (currentScrollY > 100 && !isScrolled) {
-        setIsScrolled(true);
-      } else if (currentScrollY <= 100 && isScrolled) {
-        setIsScrolled(false);
-      }
+      setIsScrolled(currentScrollY > 40);
 
       if (currentScrollY < lastScrollY.current || currentScrollY < 100) {
-        if (!isVisible) setIsVisible(true);
-      } else if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
-        if (isVisible) {
-          setIsVisible(false);
-          setIsMenuOpen(false);
-        }
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY.current && currentScrollY > 120) {
+        setIsVisible(false);
+        setIsMenuOpen(false);
       }
 
       lastScrollY.current = currentScrollY;
@@ -46,114 +47,121 @@ export const Navbar = () => {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isScrolled, isVisible]);
+  }, []);
 
   return (
     <nav
-      className={`fixed top-4 left-0 right-0 z-50 transition-all duration-300 ease-out ${
-        isScrolled ? "pt-0 px-2 sm:px-4" : "px-2 sm:px-2"
-      } ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
+      className={`fixed top-4 left-0 right-0 z-50 transition-all duration-300 ease-out px-3 sm:px-6 ${
+        isVisible ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0"
+      }`}
     >
       <div
-        className={`floating-nav rounded-2xl px-4 sm:px-6 py-3 bg-glass-bg transition-all duration-300 max-w-7xl mx-auto ${
-          isScrolled ? "shadow-xl" : "shadow-lg"
+        className={`floating-nav rounded-2xl px-4 sm:px-6 py-3 transition-all duration-300 max-w-6xl mx-auto ${
+          isScrolled ? "shadow-2xl border-primary/25" : "shadow-lg"
         }`}
       >
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="flex items-center space-x-2 sm:space-x-3 group"
+            className="flex items-center space-x-2.5 sm:space-x-3 group"
           >
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-glass-bg flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-card/80 border border-primary/30 flex items-center justify-center p-1 group-hover:border-primary/60 group-hover:scale-105 transition-all duration-200">
               <Image
                 src="/images/logo.svg"
-                alt="logo"
-                width={40}
-                height={40}
+                alt="Adhwaith K P logo"
+                width={32}
+                height={32}
                 placeholder="blur"
                 loading="lazy"
                 quality={100}
                 blurDataURL={`${createBlurDataURL({
-                  width: 40,
-                  height: 40,
+                  width: 32,
+                  height: 32,
                 })}`}
-                style={{
-                  objectFit: "cover",
-                }}
+                className="object-contain"
               />
             </div>
             <span
-              className={`${quentine.className} text-primary-foreground text-xl sm:text-base`}
+              className={`${quentine.className} text-foreground group-hover:text-primary transition-colors text-xl sm:text-2xl leading-none`}
             >
               {selfData.name}
             </span>
           </Link>
 
-          <div className="hidden sm:block">
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-1">
+            {navLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-white/5 rounded-lg transition-colors duration-200"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="hidden md:block">
             <Button
-              variant="outline"
+              size="sm"
               asChild
-              className="border-primary/30 hover:border-primary hover:bg-primary/10 transition-all duration-200"
+              className="btn-primary rounded-xl px-4 font-medium"
             >
               {isResumePage ? (
-                <a href="/docs/Adhwaith_K_P_Resume.pdf" download="Adhwaith_K_P_Resume.pdf">
+                <a
+                  href="/docs/Adhwaith_K_P_Resume.pdf"
+                  download="Adhwaith_K_P_Resume.pdf"
+                >
                   Download Resume
                 </a>
               ) : (
-                <Link href="/resume">
-                  Resume
-                </Link>
+                <Link href="/resume">Resume</Link>
               )}
             </Button>
           </div>
 
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="sm:hidden p-2 rounded-lg hover:bg-muted/50 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className="md:hidden p-2 rounded-lg text-foreground hover:bg-white/10 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50"
             aria-label="Toggle mobile menu"
           >
             {isMenuOpen ? (
-              <RiCloseLargeFill
-                size={20}
-                className="transition-transform duration-200"
-              />
+              <RiCloseLargeFill size={20} />
             ) : (
-              <RiMenu4Fill
-                size={20}
-                className="transition-transform duration-200"
-              />
+              <RiMenu4Fill size={20} />
             )}
           </button>
         </div>
 
         {/* Mobile Menu */}
         <div
-          className={`sm:hidden overflow-hidden transition-all duration-300 ease-out ${
-            isMenuOpen ? "max-h-40 opacity-100" : "max-h-0 opacity-0"
+          className={`md:hidden overflow-hidden transition-all duration-300 ease-out ${
+            isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
-          <div className="pt-4 pb-2 border-t border-border/50 mt-4">
-            <div className="space-y-3">
-              <Button
-                variant="outline"
-                asChild
-                className="w-full border-primary/30 hover:border-primary hover:bg-primary/10 transition-all duration-200"
+          <div className="pt-4 pb-2 border-t border-border/60 mt-3 space-y-1">
+            {navLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="block px-3 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-white/5 rounded-lg transition-colors"
               >
+                {item.label}
+              </Link>
+            ))}
+            <div className="pt-2">
+              <Button asChild className="w-full btn-primary rounded-xl font-medium">
                 {isResumePage ? (
                   <a
                     href="/docs/Adhwaith_K_P_Resume.pdf"
                     download="Adhwaith_K_P_Resume.pdf"
                     onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center justify-center"
                   >
                     Download Resume
                   </a>
                 ) : (
-                  <Link
-                    href="/resume"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center justify-center"
-                  >
+                  <Link href="/resume" onClick={() => setIsMenuOpen(false)}>
                     Resume
                   </Link>
                 )}

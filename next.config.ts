@@ -86,7 +86,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/github",
-        destination: "www.github.com/adhu1010",
+        destination: "https://github.com/adhu1010",
         permanent: true,
       },
     ];

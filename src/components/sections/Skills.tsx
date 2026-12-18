@@ -3,14 +3,14 @@
 import { motion } from "motion/react";
 import React, { useRef, useEffect, useState, FC } from "react";
 
-import { nasalization } from "@/app/fonts";
+import { nasalization, mono } from "@/app/fonts";
 import { skillsData } from "@/constant";
 import { SkillCard } from "@/components/Cards";
 
 interface LogoProps {
   title: string;
-  logoComponent: React.FC;
-  color: string;
+  logoComponent: React.FC<React.SVGProps<SVGSVGElement>>;
+  color?: string;
 }
 
 interface SkillsDataProps {
@@ -19,11 +19,12 @@ interface SkillsDataProps {
 }
 
 interface MarqueeProps {
+  title: string;
   skills: LogoProps[];
   direction: "left" | "right";
 }
 
-const Marquee: FC<MarqueeProps> = ({ skills, direction }) => {
+const Marquee: FC<MarqueeProps> = ({ title, skills, direction }) => {
   const marqueeRef = useRef<HTMLDivElement>(null);
   const [marqueeWidth, setMarqueeWidth] = useState(0);
 
@@ -40,18 +41,23 @@ const Marquee: FC<MarqueeProps> = ({ skills, direction }) => {
     return () => window.removeEventListener("resize", measureWidth);
   }, [skills]);
 
-  const speedFactor = 50;
-  const animationDuration = marqueeWidth > 0 ? marqueeWidth / speedFactor : 0;
+  const speedFactor = 38;
+  const animationDuration = marqueeWidth > 0 ? marqueeWidth / speedFactor : 25;
 
   const animateX =
     direction === "right" ? [0, -marqueeWidth] : [-marqueeWidth, 0];
 
   return (
-    <div className="my-2">
-      <div className="relative overflow-hidden py-2">
+    <div className="space-y-2.5">
+      <p
+        className={`${mono.className} text-xs uppercase tracking-[0.2em] text-muted-foreground text-center`}
+      >
+        {title}
+      </p>
+      <div className="relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
         <motion.div
           ref={marqueeRef}
-          className="flex flex-row gap-8 whitespace-nowrap"
+          className="flex flex-row gap-4 whitespace-nowrap w-max"
           animate={marqueeWidth > 0 ? { x: animateX } : {}}
           transition={{
             repeat: Infinity,
@@ -63,9 +69,9 @@ const Marquee: FC<MarqueeProps> = ({ skills, direction }) => {
             <SkillCard
               key={`${skill.title}-${index}`}
               title={skill.title}
-              color={skill.color || "#ffffff"}
+              color={skill.color || "#38bdf8"}
               Icon={skill.logoComponent}
-              className="lg:pr-16 md:pr-8 sm:pr-4 pr-2 flex-shrink-0"
+              className="flex-shrink-0"
             />
           ))}
         </motion.div>
@@ -76,39 +82,37 @@ const Marquee: FC<MarqueeProps> = ({ skills, direction }) => {
 
 export const Skills = () => {
   return (
-    <section id="skills" className="py-16 overflow-hidden relative">
-
-
-      <div className="container mx-auto relative z-10">
-        <div className="text-center mb-8">
+    <section id="skills" className="py-24 overflow-hidden relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-12 space-y-2">
+          <p className={`${mono.className} text-xs uppercase tracking-[0.22em] text-primary`}>
+            Technical Arsenal
+          </p>
           <motion.h2
-            className={`${nasalization.className} text-4xl font-bold text-primary`}
-            initial={{ opacity: 0, y: 20 }}
+            className={`${nasalization.className} text-3xl sm:text-4xl md:text-5xl font-bold heading-gradient`}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            My Skills
+            Skills &amp; Stack
           </motion.h2>
+          <p className="text-sm text-muted-foreground max-w-xl mx-auto">
+            Tools and frameworks I use to design, train, and deploy AI-powered
+            applications.
+          </p>
         </div>
 
-        {(skillsData as SkillsDataProps[]).map((category, index) => {
-          let direction: "left" | "right";
-
-          if (index % 2 === 0) {
-            direction = "right";
-          } else {
-            direction = "left";
-          }
-
-          return (
+        <div className="space-y-8">
+          {(skillsData as SkillsDataProps[]).map((category, index) => (
             <Marquee
               key={category.title}
+              title={category.title}
               skills={category.data}
-              direction={direction}
+              direction={index % 2 === 0 ? "right" : "left"}
             />
-          );
-        })}
+          ))}
+        </div>
       </div>
     </section>
   );

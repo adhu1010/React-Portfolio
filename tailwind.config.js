@@ -5,18 +5,16 @@ module.exports = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
-
-    // Or if using `src` directory:
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       fontFamily: {
-        inter: ['var(--font-inter)', 'sans-serif'],
-        mono: ['var(--font-mono)', 'monospace'], 
-        nasalization: ['var(--font-nasalization)', 'sans-serif'],
-        quentine: ['var(--font-quentine)', 'serif'],
-        sans: ['var(--font-inter)', 'sans-serif'],
+        inter: ["var(--font-inter)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
+        nasalization: ["var(--font-nasalization)", "sans-serif"],
+        quentine: ["var(--font-quentine)", "serif"],
+        sans: ["var(--font-inter)", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -57,6 +55,9 @@ module.exports = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        "glass-bg": "var(--glass-bg)",
+        "glass-bg-light": "var(--glass-bg-light)",
+        "glass-border": "var(--glass-border)",
         chart: {
           1: "hsl(var(--chart-1))",
           2: "hsl(var(--chart-2))",

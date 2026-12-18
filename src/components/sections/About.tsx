@@ -1,187 +1,109 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
-import { nasalization } from "@/app/fonts";
+import { nasalization, mono } from "@/app/fonts";
 import { selfData } from "@/constant";
 import Link from "next/link";
 import { LuMapPinned } from "react-icons/lu";
 
-
-
 export const About = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, {
-    once: false,
-    margin: "-60px",
-    amount: 0.2,
+    once: true,
+    margin: "-80px",
   });
 
   return (
     <section
+      id="about"
       ref={ref}
-      className="py-24 max-w-6xl mx-auto relative overflow-hidden"
+      className="py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative"
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 overflow-x-hidden">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <motion.div
-            className="flex justify-center md:justify-start"
-            initial={{ opacity: 0, x: -60 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
-            transition={{
-              duration: 0.7,
-              ease: [0.25, 0.46, 0.45, 0.94],
-            }}
-          >
-            <motion.div
-              className="relative group"
-              whileHover={{
-                scale: 1.02,
-                y: -4,
-                transition: {
-                  duration: 0.3,
-                  type: "spring" as const,
-                  stiffness: 400,
-                  damping: 25,
-                },
-              }}
-            >
-              <div
-                className="w-full max-w-md h-80 rounded-2xl overflow-hidden relative glass-card border-2 group/image"
-                style={{ borderColor: "hsl(var(--glass-border))" }}
-              >
-                <motion.div
-                  initial={{ scale: 1.1, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: 0.3 }}
-                  className="relative w-full h-full"
-                >
-                  <Image
-                    src="/images/me.png"
-                    alt="Profile Picture"
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 768px) 100vw, 448px"
-                    className="object-cover transition-all duration-700 ease-in-out filter grayscale group-hover/image:grayscale-0 group-hover/image:scale-105"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-primary/5 opacity-0 group-hover/image:opacity-100 transition-opacity duration-700" />
-                </motion.div>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            className="space-y-8"
-            initial={{ opacity: 0, x: 60 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 60 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.2,
-              ease: [0.25, 0.46, 0.45, 0.94],
-            }}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{
-                duration: 0.6,
-                delay: 0.4,
-                ease: "easeOut",
-              }}
-            >
-              <h2
-                className={`${nasalization.className} text-4xl md:text-5xl font-bold relative`}
-                style={{ color: "hsl(var(--primary))" }}
-              >
-                About Me
-              </h2>
-            </motion.div>
-
-            <motion.div
-              className="space-y-6 leading-relaxed"
-              style={{ color: "hsl(var(--foreground) / 0.8)" }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              {selfData.about.map((paragraph, index) => (
-                <motion.p
-                  key={index}
-                  className="text-xs hover:text-primary-foreground transition-colors duration-200"
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={
-                    isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }
-                  }
-                  transition={{
-                    duration: 0.5,
-                    delay: 0.6 + index * 0.1,
-                    ease: "easeOut",
-                  }}
-                  whileHover={{
-                    x: 4,
-                    transition: { duration: 0.2 },
-                  }}
-                >
-                  {paragraph}
-                </motion.p>
-              ))}
-            </motion.div>
-
-            <motion.div
-              className="flex items-center gap-4 text-sm"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{
-                duration: 0.6,
-                delay: 0.8,
-                ease: "easeOut",
-              }}
-            >
-              <motion.div
-                whileHover={{
-                  scale: 1.05,
-                  y: -2,
-                  transition: { duration: 0.3 },
-                }}
-                whileTap={{ scale: 0.95 }}
-              >
+      <div className="grid md:grid-cols-12 gap-10 lg:gap-14 items-center">
+        {/* Profile Image */}
+        <motion.div
+          className="md:col-span-5 flex justify-center md:justify-start"
+          initial={{ opacity: 0, x: -32 }}
+          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -32 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="relative group w-full max-w-sm">
+            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-primary/40 via-secondary/25 to-accent/30 blur-md opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
+            <div className="relative w-full aspect-[4/5] max-h-[420px] rounded-2xl overflow-hidden glass-card border border-primary/30">
+              <Image
+                src="/images/me.png"
+                alt={selfData.name}
+                fill
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, 384px"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070a12]/70 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
                 <Link
                   href={`https://www.google.com/maps/place/${selfData.current_location.city}+${selfData.current_location.state}+${selfData.current_location.country}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 px-6 py-3 rounded-full border border-primary/20 hover:border-primary/50 group transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-background/80 backdrop-blur-md border border-primary/30 text-xs text-foreground hover:border-primary/70 transition-colors"
                 >
-                  <motion.div
-                    animate={
-                      isInView ? { rotate: [0, -8, 8, 0] } : { rotate: 0 }
-                    }
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      delay: 1.5,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <LuMapPinned
-                      className="w-4 h-4 transition-colors group-hover:scale-110"
-                      style={{ color: "hsl(var(--primary))" }}
-                    />
-                  </motion.div>
-                  <span
-                    className="transition-colors"
-                    style={{ color: "hsl(var(--foreground))" }}
-                  >
-                    {selfData.current_location.city},{" "}
-                    {selfData.current_location.state}
+                  <LuMapPinned className="w-3.5 h-3.5 text-primary" />
+                  <span>
+                    {selfData.current_location.city}, {selfData.current_location.state}
                   </span>
                 </Link>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Narrative Content */}
+        <motion.div
+          className="md:col-span-7 space-y-6"
+          initial={{ opacity: 0, x: 32 }}
+          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 32 }}
+          transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="space-y-2">
+            <p className={`${mono.className} text-xs uppercase tracking-[0.22em] text-primary`}>
+              Profile
+            </p>
+            <h2
+              className={`${nasalization.className} text-3xl sm:text-4xl md:text-5xl font-bold heading-gradient`}
+            >
+              About Me
+            </h2>
+          </div>
+
+          <div className="space-y-4 text-sm sm:text-base leading-relaxed text-muted-foreground">
+            {selfData.about.map((paragraph, index) => (
+              <p
+                key={index}
+                className="hover:text-foreground transition-colors duration-200"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          {/* Highlight Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            {selfData.highlights.map((item) => (
+              <div
+                key={item.label}
+                className="glass-card rounded-xl p-4 space-y-1"
+              >
+                <p className={`${mono.className} text-[11px] uppercase tracking-wider text-primary`}>
+                  {item.label}
+                </p>
+                <p className="text-sm font-semibold text-foreground">
+                  {item.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,19 +1,21 @@
-# Adhwaith K P - Student Developer Portfolio
+# Adhwaith K P - AI Engineer & Full-Stack Developer Portfolio
 
 ## About
-Adhwaith K P is a Student Developer and Creative Coder based in Kerala, India. He specializes in Full-Stack Web Development, primarily using the React and Next.js ecosystem.
+Adhwaith K P is an aspiring AI Engineer and Full-Stack Developer based in Thrissur, Kerala, India, holding a B.Tech in Artificial Intelligence & Machine Learning from KTU. He builds NLP and Agentic RAG systems paired with modern React and Next.js interfaces.
 
 ## Skills
-- **Languages**: JavaScript, TypeScript, Python, Java, C/C++, SQL
-- **Frameworks**: Next.js, React, Express.js, Tailwind CSS
-- **Tools**: Git, GitHub, Vercel, Firebase, MongoDB
+- **AI, ML & NLP**: PyTorch, TensorFlow, Hugging Face Transformers, BERT/BioBERT/ClinicalBERT, LangChain, Agentic RAG, scikit-learn, Pandas, NumPy
+- **Languages & Databases**: Python, TypeScript, JavaScript, C/C++, Java, Neo4j, ChromaDB, FAISS, MySQL, MongoDB, SQLite, Supabase
+- **Web & Tools**: React, Next.js, FastAPI, Flask, Tailwind CSS, Docker, Git, GitHub, Linux
 
-## Projects
-- **Portfolio**: This website, showcasing his work and skills.
-- **Various Open Source Experiments**: Available on GitHub.
+## Featured Projects
+- **Agentic RAG for Medical QA**: https://github.com/adhu1010/-MEDICAL-QA-for-RAG
+- **MEDIBERT — ClinicalBERT Medical QA**: https://github.com/adhu1010/MEDIBERT
+- **Karyasthan — Hyperlocal Task Marketplace**: https://github.com/adhu1010/Karysthan (https://karysthan.vercel.app)
+- **Retail Billing System**: https://github.com/adhu1010/RETAIL-BILLING-SYSTEM (https://retail-billing-system-seven.vercel.app)
 
 ## Contact
-- **Email**: adhwaithK P@gmail.com
+- **Email**: adhwaithkp8@gmail.com
 - **GitHub**: https://github.com/adhu1010
 - **LinkedIn**: https://linkedin.com/in/adhwaithprasannan
 - **Twitter**: https://twitter.com/_adhu46
