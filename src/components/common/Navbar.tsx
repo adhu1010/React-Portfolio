@@ -7,8 +7,6 @@ import { usePathname } from "next/navigation";
 
 import { RiMenu4Fill, RiCloseLargeFill } from "react-icons/ri";
 
-import { quentine } from "@/app/fonts";
-
 import { Button } from "../ui/button";
 import { createBlurDataURL } from "@/lib/BlurDataURL";
 import { selfData } from "@/constant";
@@ -65,9 +63,9 @@ export const Navbar = () => {
             href="/"
             className="flex items-center space-x-2.5 sm:space-x-3 group"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-card/80 border border-primary/30 flex items-center justify-center p-1 group-hover:border-primary/60 group-hover:scale-105 transition-all duration-200">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-card/80 border border-primary/30 flex items-center justify-center p-1.5 group-hover:border-primary/70 group-hover:scale-105 transition-all duration-200">
               <Image
-                src="/images/logo.svg"
+                src="/images/logo.png"
                 alt="Adhwaith K P logo"
                 width={32}
                 height={32}
@@ -78,12 +76,10 @@ export const Navbar = () => {
                   width: 32,
                   height: 32,
                 })}`}
-                className="object-contain"
+                className="object-contain w-full h-full"
               />
             </div>
-            <span
-              className={`${quentine.className} text-foreground group-hover:text-primary transition-colors text-xl sm:text-2xl leading-none`}
-            >
+            <span className="font-sans font-bold tracking-tight text-foreground group-hover:text-primary transition-colors text-base sm:text-lg leading-none">
               {selfData.name}
             </span>
           </Link>

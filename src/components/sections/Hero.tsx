@@ -8,7 +8,7 @@ import { HiDocumentText } from "react-icons/hi";
 import { Button } from "@/components/ui/button";
 import { selfData } from "@/constant";
 
-import { quentine, mono, nasalization } from "@/app/fonts";
+import { mono, nasalization } from "@/app/fonts";
 
 export const Hero = () => {
   return (
@@ -42,7 +42,7 @@ export const Hero = () => {
           {/* Name & Positioning */}
           <div className="space-y-4">
             <motion.h1
-              className={`${quentine.className} text-6xl sm:text-7xl lg:text-8xl leading-[1.05] text-foreground`}
+              className="font-sans font-bold tracking-tight text-5xl sm:text-6xl lg:text-7xl leading-[1.08] text-foreground"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
@@ -56,7 +56,7 @@ export const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.32 }}
             >
-              {selfData.jobTitle}
+              {selfData.jobTitle} — {selfData.subtitle}
             </motion.p>
 
             <motion.p
@@ -76,7 +76,7 @@ export const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.54 }}
           >
-            {["Agentic RAG", "BERT & LLMs", "PyTorch", "React & Next.js", "FastAPI"].map(
+            {["Python", "AWS & PySpark", "Agentic RAG", "FastAPI", "React & Next.js"].map(
               (tag) => (
                 <span key={tag} className="tech-badge">
                   {tag}

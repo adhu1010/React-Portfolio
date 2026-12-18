@@ -1,0 +1,19 @@
+{
+  "name": "Adhwaith K P | Software & AI Engineer",
+  "short_name": "Adhwaith K P",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#38bdf8",
+  "background_color": "#090c14",
+  "display": "standalone"
+}

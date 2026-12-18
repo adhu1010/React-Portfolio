@@ -17,16 +17,16 @@ export const metadata: Metadata = {
       {
         url: "/images/me.png",
         width: 1200,
-        height: 630,
+        height: 1600,
         alt: "Adhwaith K P Resume",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Resume - Adhwaith K P | AI Engineer",
+    title: "Resume - Adhwaith K P | Software & AI Engineer",
     description:
-      "View Adhwaith K P's resume — AI Engineer & Full-Stack Developer.",
+      "View Adhwaith K P's resume — Software & AI Engineer.",
     images: ["/images/me.png"],
   },
 };

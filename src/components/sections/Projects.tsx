@@ -45,8 +45,8 @@ export const Projects = () => {
           Featured Projects
         </h2>
         <p className="text-sm text-muted-foreground max-w-xl mx-auto">
-          From Agentic RAG &amp; fine-tuned BERT models to full-stack React &amp; Next.js
-          web applications.
+          From PyCodeLab and Agentic RAG systems to fine-tuned BERT models and
+          full-stack React &amp; Next.js applications.
         </p>
       </motion.div>
 

@@ -7,7 +7,6 @@ import { motion } from "motion/react";
 import { TbHeart, TbHeartFilled } from "react-icons/tb";
 import { LuGithub, LuLinkedin, LuTwitter, LuMail } from "react-icons/lu";
 
-import { quentine } from "@/app/fonts";
 import { selfData } from "@/constant/";
 
 export const Footer = () => {
@@ -48,7 +47,7 @@ export const Footer = () => {
               transition={{ type: "spring", stiffness: 260, damping: 18 }}
             >
               <Image
-                src="/images/logo.svg"
+                src="/images/logo.png"
                 alt="Adhwaith K P logo"
                 width={38}
                 height={38}
@@ -58,7 +57,7 @@ export const Footer = () => {
               />
             </motion.span>
             <div>
-              <h3 className={`${quentine.className} text-2xl text-foreground leading-none`}>
+              <h3 className="font-sans font-bold tracking-tight text-lg text-foreground leading-none">
                 {selfData.name}
               </h3>
               <p className="text-xs text-muted-foreground font-mono mt-1">

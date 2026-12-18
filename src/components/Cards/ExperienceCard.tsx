@@ -10,6 +10,7 @@ import { Badge } from "../ui/badge";
 interface ExperienceCardProps {
   role: string;
   year: string;
+  location?: string;
   description: Array<string>;
   company: string;
   technologies: Array<string>;
@@ -20,6 +21,7 @@ interface ExperienceCardProps {
 export const ExperienceCard: FC<ExperienceCardProps> = ({
   role,
   year,
+  location,
   description,
   company,
   technologies,
@@ -69,6 +71,9 @@ export const ExperienceCard: FC<ExperienceCardProps> = ({
               <p className="text-sm sm:text-base font-medium text-primary mt-1">
                 {company}
               </p>
+            )}
+            {location && (
+              <p className="text-xs text-muted-foreground mt-0.5">{location}</p>
             )}
           </div>
           <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono bg-primary/10 border border-primary/25 text-primary w-fit">

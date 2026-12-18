@@ -10,21 +10,40 @@ export interface ProjectItem {
 
 export const projectsData: ProjectItem[] = [
   {
+    name: "PyCodeLab — Interactive Python Platform",
+    category: "Full-Stack & React",
+    featured: true,
+    description:
+      "Browser-based Python 3 LeetCode-style practice IDE built with Pyodide Web Workers for zero-latency client-side execution of function-mode and stdin/stdout test harnesses with hidden test cases. Integrates Gemini API serverless endpoints with fallback model chains for AI problem generation, coding coaching, and README parsing, alongside Supabase persistence.",
+    github_link: "https://github.com/adhu1010/custom-code",
+    demo: "https://custom-code-three.vercel.app",
+    tech: [
+      "Python",
+      "Pyodide",
+      "Web Workers",
+      "Gemini API",
+      "Supabase",
+      "JavaScript",
+      "Tailwind CSS",
+      "Vercel",
+    ],
+  },
+  {
     name: "Agentic RAG for Medical QA",
     category: "AI & NLP",
     featured: true,
     description:
-      "B.Tech final year project combining an autonomous agentic decision layer with hybrid retrieval (ChromaDB/FAISS vector search + Neo4j knowledge graph), BioBERT embeddings, scispaCy/UMLS medical NER, BioGPT generation, and Guardrails safety reflection — served via FastAPI and React.js with Doctor and Patient modes.",
+      "Distributed hybrid graph and vector retrieval architecture (B.Tech final project) using a ReAct agentic layer to dynamically route queries between structured Neo4j knowledge graphs and dense FAISS/ChromaDB vector indices. Built with BioBERT embeddings, BioGPT generation, FastAPI REST endpoints, Pydantic validation, Docker, and a React.js interface.",
     github_link: "https://github.com/adhu1010/-MEDICAL-QA-for-RAG",
     tech: [
-      "BioBERT",
-      "BioGPT",
-      "LangChain",
+      "Python",
       "FastAPI",
-      "React",
-      "ChromaDB",
       "Neo4j",
       "FAISS",
+      "LangChain",
+      "BioBERT",
+      "Docker",
+      "React",
     ],
   },
   {
@@ -32,7 +51,7 @@ export const projectsData: ProjectItem[] = [
     category: "AI & NLP",
     featured: true,
     description:
-      "Medical PDF question-answering web app powered by a fine-tuned ClinicalBERT model for extractive QA. Users upload clinical PDF documents, text is extracted via PyPDF2, and the PyTorch/Hugging Face Transformers backend returns precise contextual answers through a Flask REST API.",
+      "Medical PDF question-answering web app powered by a fine-tuned ClinicalBERT model for extractive QA. Extracts clinical document text via PyPDF2 and serves contextual answers through a PyTorch, Hugging Face Transformers, and Flask REST API.",
     github_link: "https://github.com/adhu1010/MEDIBERT",
     tech: [
       "ClinicalBERT",
@@ -42,23 +61,6 @@ export const projectsData: ProjectItem[] = [
       "Flask",
       "PyPDF2",
       "Python",
-    ],
-  },
-  {
-    name: "Karyasthan — Task Marketplace",
-    category: "Full-Stack & React",
-    featured: true,
-    description:
-      "Hyperlocal on-demand task marketplace for Kochi built with Next.js 14, React, TypeScript, Tailwind CSS, and Supabase. Features interactive service category selection, native Malayalam input with quick task chips, and Malayalam (ml-IN) voice-to-text powered by the Web Speech API.",
-    github_link: "https://github.com/adhu1010/Karysthan",
-    demo: "https://karysthan.vercel.app",
-    tech: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "Web Speech API",
     ],
   },
   {

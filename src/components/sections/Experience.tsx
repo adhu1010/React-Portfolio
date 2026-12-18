@@ -56,6 +56,7 @@ export function Experience() {
               year={exp.year}
               description={exp.description}
               company={exp.company}
+              location={exp.location}
               technologies={exp.technologies}
               url={exp.url}
               index={index}

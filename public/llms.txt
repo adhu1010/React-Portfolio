@@ -1,17 +1,21 @@
-# Adhwaith K P - AI Engineer & Full-Stack Developer Portfolio
+# Adhwaith K P - Software & AI Engineer Portfolio
 
 ## About
-Adhwaith K P is an aspiring AI Engineer and Full-Stack Developer based in Thrissur, Kerala, India, holding a B.Tech in Artificial Intelligence & Machine Learning from KTU. He builds NLP and Agentic RAG systems paired with modern React and Next.js interfaces.
+Adhwaith K P is a B.Tech graduate in Artificial Intelligence & Machine Learning from Mar Athanasius College of Engineering (MACE), KTU (CGPA: 7.87/10.0), based in Thrissur, Kerala, India. He focuses on backend systems, applied AI, and modern full-stack web apps.
+
+## Experience
+- **AI / NPN Analyst Intern — Cognizant** (Infopark, Kochi | March 2026 – June 2026): Python backend automation on AWS Linux, SQL optimization, pytest unit testing, Agile Git workflows, and training in AWS, PySpark, Cloud Fundamentals, and ETL.
+- **Software Development Intern — iDynamics Software Pvt. Ltd.** (Technopark, Thiruvananthapuram | May 2025 – June 2025): Modular OOP application development, Agile sprints, regression debugging, and multi-branch Git workflows.
 
 ## Skills
-- **AI, ML & NLP**: PyTorch, TensorFlow, Hugging Face Transformers, BERT/BioBERT/ClinicalBERT, LangChain, Agentic RAG, scikit-learn, Pandas, NumPy
-- **Languages & Databases**: Python, TypeScript, JavaScript, C/C++, Java, Neo4j, ChromaDB, FAISS, MySQL, MongoDB, SQLite, Supabase
-- **Web & Tools**: React, Next.js, FastAPI, Flask, Tailwind CSS, Docker, Git, GitHub, Linux
+- **AI, ML & Data Engineering**: PySpark, ETL Pipelines, LangChain, ReAct Agents, Agentic RAG, BERT / Transformers, Hugging Face, PyTorch, TensorFlow
+- **Languages, Backend & Databases**: Python, TypeScript, JavaScript, SQL, FastAPI, Node.js, Flask, Pydantic, PostgreSQL, MySQL, MongoDB, Neo4j, FAISS, Supabase
+- **Cloud, Systems & Frontend**: AWS, Cloud Fundamentals, Docker, Kubernetes, Linux (Bash), pytest, REST APIs, React, Next.js, Tailwind CSS, Git, GitHub, Vercel
 
 ## Featured Projects
+- **PyCodeLab — Interactive Python Platform**: https://github.com/adhu1010/custom-code (https://custom-code-three.vercel.app)
 - **Agentic RAG for Medical QA**: https://github.com/adhu1010/-MEDICAL-QA-for-RAG
 - **MEDIBERT — ClinicalBERT Medical QA**: https://github.com/adhu1010/MEDIBERT
-- **Karyasthan — Hyperlocal Task Marketplace**: https://github.com/adhu1010/Karysthan (https://karysthan.vercel.app)
 - **Retail Billing System**: https://github.com/adhu1010/RETAIL-BILLING-SYSTEM (https://retail-billing-system-seven.vercel.app)
 
 ## Contact
