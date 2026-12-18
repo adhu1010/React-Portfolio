@@ -42,11 +42,6 @@ export function EmailTemplate({
       icon: "https://cdn.iconscout.com/icon/free/png-256/leetcode-3521542-2944960.png",
     },
     {
-      name: "Instagram",
-      url: `https://instagram.com/${selfData.socials_username.instagram}`,
-      icon: "https://cdn-icons-png.flaticon.com/512/2111/2111463.png",
-    },
-    {
       name: "X",
       url: `https://x.com/${selfData.socials_username.twitter}`,
       icon: "https://cdn-icons-png.flaticon.com/512/5968/5968830.png",
@@ -60,71 +55,65 @@ export function EmailTemplate({
         <Container style={container}>
           <Section style={header}>
             <Row>
-              <Column style={{ width: "40px" }}>
+              <Column style={{ width: "44px" }}>
                 <Img
                   src="https://adhwaith.vercel.app/images/logo.png"
-                  alt="AKP"
-                  width="40"
-                  height="40"
+                  alt="Adhwaith K P Logo"
+                  width="36"
+                  height="36"
                 />
               </Column>
               <Column>
-                <Text style={brandText}>Adhwaith K P</Text>
+                <Text style={brandText}>{selfData.name}</Text>
+                <Text style={brandSub}>{selfData.jobTitle}</Text>
               </Column>
             </Row>
           </Section>
 
-          <Section>
-            <Text style={heading}>Hey {userName}! 🚀</Text>
+          <Section style={card}>
+            <Text style={heading}>Hi {userName},</Text>
             <Text style={text}>
-              Thanks a bunch for reaching out! 🎉 <br />
-              Your message just landed safely in my inbox, and I&apos;ve already
-              notified the caffeine team (aka me) to get on it ASAP.
+              Thanks for reaching out through my portfolio. I&apos;ve received
+              your message and will get back to you as soon as possible.
             </Text>
 
-            <Text style={text}>
-              Here&apos;s a quick recap of what you sent, in case you forgot (or
-              your cat walked across the keyboard):
-            </Text>
+            <Text style={label}>Reason</Text>
+            <Text style={value}>{contactReason}</Text>
 
-            <Text style={label}>
-              📌 Reason to Contact: <strong>{contactReason}</strong>
-            </Text>
-
-            <Text style={label}>💬 Message:</Text>
+            <Text style={label}>Your Message</Text>
             <pre style={codeBlock}>{userMessage}</pre>
 
             <Text style={text}>
-              I&apos;ll get back to you soon probably sooner than your food
-              delivery app says &quot;just 10 more minutes.&quot; 🍕
+              Best regards,
+              <br />
+              <strong>{selfData.name}</strong>
+              <br />
+              {selfData.email}
             </Text>
+          </Section>
 
-            <Section style={socialSection}>
-              <table style={socialTable}>
-                <tbody>
-                  <tr>
-                    {socials.map((social) => (
-                      <td key={social.name} style={socialIconCol}>
-                        <Link href={social.url}>
-                          <Img
-                            src={social.icon}
-                            alt={social.name}
-                            width="28"
-                            height="28"
-                            style={socialIcon}
-                          />
-                        </Link>
-                      </td>
-                    ))}
-                  </tr>
-                </tbody>
-              </table>
-            </Section>
-
+          <Section style={socialSection}>
+            <table style={socialTable}>
+              <tbody>
+                <tr>
+                  {socials.map((social) => (
+                    <td key={social.name} style={socialIconCol}>
+                      <Link href={social.url}>
+                        <Img
+                          src={social.icon}
+                          alt={social.name}
+                          width="22"
+                          height="22"
+                        />
+                      </Link>
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
             <Text style={footerText}>
-              You&apos;re receiving this email because you contacted me via my
-              site. If that wasn&apos;t you... it might&apos;ve been your cat
-              again 🐾
+              You received this confirmation because you submitted the contact
+              form at adhwaith.vercel.app.
             </Text>
           </Section>
         </Container>
@@ -134,86 +123,103 @@ export function EmailTemplate({
 }
 
 const main: React.CSSProperties = {
-  background: "radial-gradient(125% 125% at 50% 10%, #000 40%, #6633ee 100%)",
-  padding: "40px 20px",
-  fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif",
-  color: "#ffffff",
-  lineHeight: "1.5",
+  backgroundColor: "#090c14",
+  padding: "36px 16px",
+  fontFamily: "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  color: "#e2e8f0",
+  lineHeight: "1.6",
 };
 
 const container: React.CSSProperties = {
-  backgroundColor: "transparent",
-  maxWidth: "600px",
+  maxWidth: "560px",
   margin: "0 auto",
 };
 
 const header: React.CSSProperties = {
-  marginBottom: "30px",
-  alignItems: "center",
+  marginBottom: "24px",
 };
 
 const brandText: React.CSSProperties = {
-  fontSize: "20px",
+  fontSize: "18px",
   fontWeight: "bold",
-  marginLeft: "10px",
-  marginTop: "5px",
+  color: "#f8fafc",
+  margin: "0",
+};
+
+const brandSub: React.CSSProperties = {
+  fontSize: "12px",
+  color: "#38bdf8",
+  margin: "2px 0 0 0",
+};
+
+const card: React.CSSProperties = {
+  backgroundColor: "#111626",
+  border: "1px solid #1e293b",
+  borderRadius: "14px",
+  padding: "28px",
 };
 
 const heading: React.CSSProperties = {
-  fontSize: "24px",
+  fontSize: "20px",
   fontWeight: "bold",
-  marginBottom: "15px",
+  color: "#f8fafc",
+  margin: "0 0 12px 0",
 };
 
 const text: React.CSSProperties = {
-  fontSize: "16px",
-  marginBottom: "16px",
+  fontSize: "14px",
+  color: "#cbd5e1",
+  margin: "0 0 16px 0",
 };
 
 const label: React.CSSProperties = {
-  fontSize: "16px",
+  fontSize: "11px",
   fontWeight: "bold",
-  marginTop: "20px",
+  textTransform: "uppercase",
+  letterSpacing: "0.08em",
+  color: "#38bdf8",
+  margin: "16px 0 4px 0",
+};
+
+const value: React.CSSProperties = {
+  fontSize: "14px",
+  color: "#f1f5f9",
+  margin: "0 0 8px 0",
 };
 
 const codeBlock: React.CSSProperties = {
-  backgroundColor: "rgba(255,255,255,0.1)",
-  padding: "16px",
+  backgroundColor: "#090c14",
+  border: "1px solid #1e293b",
+  padding: "14px",
   borderRadius: "8px",
   fontFamily: "monospace",
-  fontSize: "14px",
+  fontSize: "13px",
   whiteSpace: "pre-wrap",
-  lineHeight: "1.4",
-  color: "#fff",
-  marginTop: "8px",
+  lineHeight: "1.5",
+  color: "#e2e8f0",
+  margin: "4px 0 20px 0",
 };
 
 const socialSection: React.CSSProperties = {
-  marginTop: "30px",
-  padding: "20px",
+  marginTop: "24px",
   textAlign: "center",
-  width: "100%",
 };
 
 const socialTable: React.CSSProperties = {
   margin: "0 auto",
-  borderSpacing: "12px",
+  borderSpacing: "10px",
   borderCollapse: "separate",
 };
 
 const socialIconCol: React.CSSProperties = {
-  backgroundColor: "rgba(255,255,255,0.08)",
+  backgroundColor: "#111626",
+  border: "1px solid #1e293b",
   padding: "8px",
   borderRadius: "8px",
-  textAlign: "center",
-};
-
-const socialIcon: React.CSSProperties = {
-  borderRadius: "4px",
 };
 
 const footerText: React.CSSProperties = {
   fontSize: "12px",
-  marginTop: "30px",
-  color: "#ccc",
+  marginTop: "12px",
+  color: "#64748b",
 };

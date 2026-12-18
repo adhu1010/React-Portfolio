@@ -7,6 +7,7 @@ import { motion } from "motion/react";
 import { TbHeart, TbHeartFilled } from "react-icons/tb";
 import { LuGithub, LuLinkedin, LuTwitter, LuMail } from "react-icons/lu";
 
+import { syne } from "@/app/fonts";
 import { selfData } from "@/constant/";
 
 export const Footer = () => {
@@ -57,7 +58,9 @@ export const Footer = () => {
               />
             </motion.span>
             <div>
-              <h3 className="font-sans font-bold tracking-tight text-lg text-foreground leading-none">
+              <h3
+                className={`${syne.className} font-bold tracking-[-0.02em] text-lg text-foreground leading-none`}
+              >
                 {selfData.name}
               </h3>
               <p className="text-xs text-muted-foreground font-mono mt-1">

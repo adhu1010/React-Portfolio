@@ -11,6 +11,7 @@ module.exports = {
     extend: {
       fontFamily: {
         inter: ["var(--font-inter)", "sans-serif"],
+        syne: ["var(--font-syne)", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
         nasalization: ["var(--font-nasalization)", "sans-serif"],
         quentine: ["var(--font-quentine)", "serif"],

@@ -5,7 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 import { Toaster } from "sonner";
 
-import { inter, mono, nasalization } from "./fonts";
+import { inter, mono, nasalization, syne } from "./fonts";
 
 import { keywords } from "@/constant";
 import {
@@ -132,7 +132,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${mono.variable} ${nasalization.variable} font-sans`}
+        className={`${inter.variable} ${syne.variable} ${mono.variable} ${nasalization.variable} font-sans`}
         suppressHydrationWarning
       >
         <script

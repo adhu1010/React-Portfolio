@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 
 import { RiMenu4Fill, RiCloseLargeFill } from "react-icons/ri";
 
+import { syne } from "@/app/fonts";
 import { Button } from "../ui/button";
 import { createBlurDataURL } from "@/lib/BlurDataURL";
 import { selfData } from "@/constant";
@@ -79,7 +80,9 @@ export const Navbar = () => {
                 className="object-contain w-full h-full"
               />
             </div>
-            <span className="font-sans font-bold tracking-tight text-foreground group-hover:text-primary transition-colors text-base sm:text-lg leading-none">
+            <span
+              className={`${syne.className} font-bold tracking-[-0.02em] text-foreground group-hover:text-primary transition-colors text-base sm:text-lg leading-none`}
+            >
               {selfData.name}
             </span>
           </Link>

@@ -8,7 +8,7 @@ import { HiDocumentText } from "react-icons/hi";
 import { Button } from "@/components/ui/button";
 import { selfData } from "@/constant";
 
-import { mono, nasalization } from "@/app/fonts";
+import { mono, nasalization, syne } from "@/app/fonts";
 
 export const Hero = () => {
   return (
@@ -42,7 +42,7 @@ export const Hero = () => {
           {/* Name & Positioning */}
           <div className="space-y-4">
             <motion.h1
-              className="font-sans font-bold tracking-tight text-5xl sm:text-6xl lg:text-7xl leading-[1.08] text-foreground"
+              className={`${syne.className} font-extrabold tracking-[-0.03em] text-5xl sm:text-6xl lg:text-7xl leading-[1.04] bg-gradient-to-r from-white via-sky-100 to-cyan-300 bg-clip-text text-transparent`}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}

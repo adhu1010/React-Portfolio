@@ -1,4 +1,4 @@
-import { Inter, Cutive_Mono } from "next/font/google";
+import { Inter, Cutive_Mono, Syne } from "next/font/google";
 import localFont from "next/font/local";
 
 // Inter for all paragraph text and body content
@@ -6,6 +6,14 @@ export const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+// Syne for bold, distinctive display typography (brand name)
+export const syne = Syne({
+  variable: "--font-syne",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -30,7 +38,7 @@ export const nasalization = localFont({
   display: "swap",
 });
 
-// Quentine specifically for my name
+// Quentine kept available if ever needed
 export const quentine = localFont({
   src: [
     {
