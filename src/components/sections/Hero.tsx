@@ -8,7 +8,8 @@ import { HiDocumentText } from "react-icons/hi";
 import { Button } from "@/components/ui/button";
 import { selfData } from "@/constant";
 
-import { mono, nasalization, syne } from "@/app/fonts";
+import { mono, nasalization } from "@/app/fonts";
+import { CursorGlowName } from "@/components/common";
 
 export const Hero = () => {
   return (
@@ -41,20 +42,14 @@ export const Hero = () => {
 
           {/* Name & Positioning */}
           <div className="space-y-4">
-            <div className="relative inline-block">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-6 -inset-y-3 rounded-full name-aura blur-3xl"
-              />
-              <motion.h1
-                className={`${syne.className} relative font-extrabold tracking-[-0.03em] text-5xl sm:text-6xl lg:text-7xl leading-[1.06] py-1 name-glow`}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
-              >
-                {selfData.name}
-              </motion.h1>
-            </div>
+            <motion.h1
+              className="relative font-extrabold tracking-[-0.03em] text-5xl sm:text-6xl lg:text-7xl leading-[1.06] py-1"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            >
+              <CursorGlowName text={selfData.name} glowRadius={140} halo />
+            </motion.h1>
 
             <motion.p
               className={`${nasalization.className} text-xl sm:text-2xl md:text-3xl tracking-wide heading-gradient`}

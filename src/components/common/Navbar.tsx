@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 
 import { RiMenu4Fill, RiCloseLargeFill } from "react-icons/ri";
 
-import { syne } from "@/app/fonts";
+import { CursorGlowName } from "./CursorGlowName";
 import { Button } from "../ui/button";
 import { createBlurDataURL } from "@/lib/BlurDataURL";
 import { selfData } from "@/constant";
@@ -80,11 +80,11 @@ export const Navbar = () => {
                 className="object-contain w-full h-full"
               />
             </div>
-            <span
-              className={`${syne.className} font-bold tracking-[-0.02em] name-glow-sm text-base sm:text-lg leading-none transition-opacity group-hover:opacity-90`}
-            >
-              {selfData.name}
-            </span>
+            <CursorGlowName
+              text={selfData.name}
+              glowRadius={65}
+              className="font-bold tracking-[-0.02em] text-base sm:text-lg leading-none"
+            />
           </Link>
 
           {/* Desktop Navigation */}

@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import { TbHeart, TbHeartFilled } from "react-icons/tb";
 import { LuGithub, LuLinkedin, LuTwitter, LuMail } from "react-icons/lu";
 
-import { syne } from "@/app/fonts";
+import { CursorGlowName } from "./CursorGlowName";
 import { selfData } from "@/constant/";
 
 export const Footer = () => {
@@ -58,10 +58,12 @@ export const Footer = () => {
               />
             </motion.span>
             <div>
-              <h3
-                className={`${syne.className} font-bold tracking-[-0.02em] text-lg name-glow-sm leading-none`}
-              >
-                {selfData.name}
+              <h3 className="leading-none">
+                <CursorGlowName
+                  text={selfData.name}
+                  glowRadius={65}
+                  className="font-bold tracking-[-0.02em] text-lg leading-none"
+                />
               </h3>
               <p className="text-xs text-muted-foreground font-mono mt-1">
                 {selfData.jobTitle}
