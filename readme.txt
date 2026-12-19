@@ -35,14 +35,15 @@ SECTIONS
 - Projects   : Filterable showcase (All / AI & NLP / Full-Stack & React):
                1. PyCodeLab — Interactive Python Platform
                   Repo : https://github.com/adhu1010/custom-code
-                  Demo : https://custom-code-three.vercel.app
+                  Demo : https://codeapp.adhwaith.me
                2. Agentic RAG for Medical QA
                   Repo : https://github.com/adhu1010/-MEDICAL-QA-for-RAG
+                  Demo : https://medical-rag-qa.vercel.app
                3. MEDIBERT — ClinicalBERT QA
                   Repo : https://github.com/adhu1010/MEDIBERT
                4. Retail Billing System
                   Repo : https://github.com/adhu1010/RETAIL-BILLING-SYSTEM
-                  Demo : https://retail-billing-system-seven.vercel.app
+                  Demo : https://retail-billing-system-gamma.vercel.app
 - Resume     : Embedded PDF viewer with fullscreen, open-in-new-tab, and
                download controls (/resume -> public/docs/Adhwaith_K_P_Resume.pdf).
 - Contact    : Validated contact form backed by /api/send (Nodemailer), direct

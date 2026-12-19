@@ -13,10 +13,10 @@ Adhwaith K P is a B.Tech graduate in Artificial Intelligence & Machine Learning 
 - **Cloud, Systems & Frontend**: AWS, Cloud Fundamentals, Docker, Kubernetes, Linux (Bash), pytest, REST APIs, React, Next.js, Tailwind CSS, Git, GitHub, Vercel
 
 ## Featured Projects
-- **PyCodeLab — Interactive Python Platform**: https://github.com/adhu1010/custom-code (https://custom-code-three.vercel.app)
-- **Agentic RAG for Medical QA**: https://github.com/adhu1010/-MEDICAL-QA-for-RAG
+- **PyCodeLab — Interactive Python Platform**: https://github.com/adhu1010/custom-code (https://codeapp.adhwaith.me)
+- **Agentic RAG for Medical QA**: https://github.com/adhu1010/-MEDICAL-QA-for-RAG (https://medical-rag-qa.vercel.app)
 - **MEDIBERT — ClinicalBERT Medical QA**: https://github.com/adhu1010/MEDIBERT
-- **Retail Billing System**: https://github.com/adhu1010/RETAIL-BILLING-SYSTEM (https://retail-billing-system-seven.vercel.app)
+- **Retail Billing System**: https://github.com/adhu1010/RETAIL-BILLING-SYSTEM (https://retail-billing-system-gamma.vercel.app)
 
 ## Contact
 - **Email**: adhwaithkp8@gmail.com

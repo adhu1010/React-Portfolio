@@ -16,7 +16,7 @@ export const projectsData: ProjectItem[] = [
     description:
       "Browser-based Python 3 LeetCode-style practice IDE built with Pyodide Web Workers for zero-latency client-side execution of function-mode and stdin/stdout test harnesses with hidden test cases. Integrates Gemini API serverless endpoints with fallback model chains for AI problem generation, coding coaching, and README parsing, alongside Supabase persistence.",
     github_link: "https://github.com/adhu1010/custom-code",
-    demo: "https://custom-code-three.vercel.app",
+    demo: "https://codeapp.adhwaith.me",
     tech: [
       "Python",
       "Pyodide",
@@ -35,6 +35,7 @@ export const projectsData: ProjectItem[] = [
     description:
       "Distributed hybrid graph and vector retrieval architecture (B.Tech final project) using a ReAct agentic layer to dynamically route queries between structured Neo4j knowledge graphs and dense FAISS/ChromaDB vector indices. Built with BioBERT embeddings, BioGPT generation, FastAPI REST endpoints, Pydantic validation, Docker, and a React.js interface.",
     github_link: "https://github.com/adhu1010/-MEDICAL-QA-for-RAG",
+    demo: "https://medical-rag-qa.vercel.app",
     tech: [
       "Python",
       "FastAPI",
@@ -69,7 +70,7 @@ export const projectsData: ProjectItem[] = [
     description:
       "End-to-end retail management and billing platform built with Flask and SQLite for the S5 DBMS course. Includes role-based authentication, admin and employee dashboards, inventory and purchase management, invoice generation, and sales analytics reporting.",
     github_link: "https://github.com/adhu1010/RETAIL-BILLING-SYSTEM",
-    demo: "https://retail-billing-system-seven.vercel.app",
+    demo: "https://retail-billing-system-gamma.vercel.app",
     tech: ["Python", "Flask", "SQLite", "HTML", "CSS", "JavaScript"],
   },
 ];
